@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kawan Space | Menu dan Pesan Online</title>
+  <meta name="description" content="Pesan kopi, makanan, dan pastry dari Kawan Space, coffeeshop untuk ngopi dan ngerjain tugas bareng.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <a class="brand" href="#beranda">Kawan Space</a>
+  
+
+  <nav aria-label="Navigasi utama">
+    <a href="#beranda">Beranda</a>
+    <a href="#menu">Menu</a>
+    <a href="#pesan">Pesan</a>
+    <a href="#pesanan">Pesanan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <button id="btnKeranjang" class="btn-keranjang" type="button">
+    Keranjang <span id="badge">0</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- BERANDA -->
+  <section id="beranda" class="hero">
+    <div class="hero-visual">
+      <div class="hero-judul">
+        <div class="hero-kata" aria-hidden="true">KAWAN SPACE</div>
+        <p class="hero-sub reveal" data-delay="300">Coffee &amp; Eatery</p>
+      </div>
+      
+
+      
+
+      <div class="lencana">
+        
+        <strong id="lencana">Memuat...</strong>
+        <span id="lencanaRating"></span>
+      </div>
+
+      
+    </div>
+
+    <div class="hero-teks">
+      <p class="jam reveal" data-delay="0">Buka setiap hari, 09.00 sampai 22.00</p>
+      <h1>
+        <span class="reveal" data-delay="150">Ngopi bareng kawan,</span>
+        <span class="reveal" data-delay="300">tugas jadi lebih <em>Ringan.</em></span>
+      </h1>
+      <p class="intro reveal" data-delay="450">Pilih menu, atur gulanya, lalu pesan dari mana saja. Ambil di tempat atau kami antar.</p>
+      <p class="reveal" data-delay="600">
+        <a class="btn" href="#menu">Lihat menu</a>
+        <a class="btn btn-garis" href="#pesanan">Cek pesanan</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="blok">
+    <h2 class="reveal">Menu hari ini</h2>
+
+    <p id="status" class="status" role="status">Memuat menu...</p>
+
+    <div id="tabs" class="chips tabs" role="group" aria-label="Pilih jenis menu">
+      <button type="button" class="chip aktif"
+        data-grup="minuman" aria-pressed="true">Minuman</button>
+
+      <button type="button" class="chip"
+        data-grup="makanan" aria-pressed="false">Makanan</button>
+    </div>
+
+    <div id="panggung" class="panggung">
+            <div id="partikel" class="partikel" aria-hidden="true"></div>
+      <div id="teksBesar" class="teks-besar" aria-hidden="true"></div>
+
+      <div class="stage-grid">
+        <article id="kiri" class="kiri">
+          <p id="sLabel" class="label"></p>
+          <h3 id="sNama"></h3>
+          <p id="sMeta" class="meta"></p>
+          <p id="sDesk" class="desk"></p>
+          <p id="sHarga" class="harga-besar"></p>
+
+          <button id="btnPesan" class="btn" type="button">
+            Pesan menu ini
+          </button>
+        </article>
+
+        <div id="tengah" class="tengah"></div>
+
+        <aside class="kanan" aria-label="Pilihan menu">
+          <h3 id="tJudul"></h3>
+          <p id="tIsi"></p>
+          <div id="thumbs" class="thumbs"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA PEMESANAN: DUA CARD SEJAJAR -->
+  <section id="pesan" class="blok">
+    <div class="order-layout">
+
+      <!-- CARD KIRI: DETAIL MENU -->
+      <article class="order-card detail-card">
+        <div class="order-heading">
+          <span class="order-number">01 / PILIHAN MENU</span>
+          <h2>Detail pilihan</h2>
+          <p>Atur menu yang ingin kamu pesan.</p>
+        </div>
+
+        <aside id="detail" class="detail" aria-live="polite">
+          <div class="detail-empty">
+            <span class="empty-icon" aria-hidden="true">☕</span>
+            <h3>Belum ada menu dipilih</h3>
+            <p>
+              Pilih menu dari daftar, lalu klik tombol
+              "Pesan menu ini" untuk melihat detailnya di sini.
+            </p>
+          </div>
+        </aside>
+      </article>
+
+      <!-- CARD KANAN: DATA PEMESAN -->
+      <article class="order-card form-card">
+        <div class="order-heading">
+          <span class="order-number">02 / DATA PEMESAN</span>
+          <h2>Isi data pesanan</h2>
+          <p>Lengkapi informasi untuk menyelesaikan pesananmu.</p>
+        </div>
+
+        <form id="formPesan" class="form" novalidate>
+
+          <div class="f">
+            <label for="nama">Nama <span class="wajib">*</span></label>
+            <input id="nama" type="text" autocomplete="name">
+            <small class="galat" id="err-nama"></small>
+          </div>
+
+          <div class="f">
+            <label for="email">Email <span class="wajib">*</span></label>
+            <input id="email" type="email" autocomplete="email"
+              placeholder="nama@email.com">
+            <small class="galat" id="err-email"></small>
+          </div>
+
+          <div class="f">
+            <label for="hp">Nomor HP <span class="wajib">*</span></label>
+            <input id="hp" type="tel" autocomplete="tel"
+              placeholder="081234567890">
+            <small class="galat" id="err-hp"></small>
+          </div>
+
+          <div class="f">
+            <label for="metode">Metode</label>
+            <select id="metode">
+              <option value="Ambil">Ambil di tempat</option>
+              <option value="Antar">Antar ke alamat</option>
+            </select>
+            <small class="galat"></small>
+          </div>
+
+          <div class="f penuh" id="wrapAlamat" style="display:none">
+            <label for="alamat">Alamat antar <span class="wajib">*</span></label>
+            <textarea id="alamat" rows="2"></textarea>
+            <small class="galat" id="err-alamat"></small>
+          </div>
+
+          <div class="f penuh">
+            <label for="catatan">Catatan (opsional)</label>
+            <textarea id="catatan" rows="2" maxlength="100"
+              placeholder="Contoh: sambal dipisah"></textarea>
+            <small id="hitungCatatan" class="hitung">0/100</small>
+          </div>
+
+          <p id="ringkasan" class="ringkasan">
+            Keranjang masih kosong.
+          </p>
+
+          <button class="btn" type="submit">Pesan sekarang</button>
+
+        </form>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TABEL PESANAN -->
+  <section id="pesanan" class="blok">
+    <h2 class="reveal">Daftar pesanan</h2>
+
+    <div class="tabel-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Pemesan</th>
+            <th>Pesanan</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="bodyPesanan"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="kontak" class="footer">
+  <div class="footer-isi">
+    <div>
+      <strong>Kawan Space</strong>
+      <p>Dekat Kampus Unpam Serang, Kalodran, Walantaka, Serang, Banten</p>
+      <p>Buka setiap hari 09.00 sampai 22.00, WhatsApp 0812-3456-7890</p>
+    </div>
+
+    <p class="kecil">
+      Project UAS Pemrograman Web 1.
+      M Syifa El Fuad, NIM 241091700371, absen 22.
+    </p>
+  </div>
+</footer>
+
+<!-- KERANJANG -->
+<div id="overlay" class="overlay"></div>
+
+<aside id="keranjang" class="drawer" aria-label="Keranjang belanja">
+  <div class="drawer-head">
+    <h3>Keranjang</h3>
+    <button id="tutupKeranjang" type="button" aria-label="Tutup keranjang">
+      Tutup
+    </button>
+  </div>
+
+  <p id="infoOngkir" class="info-ongkir"></p>
+  <div class="bar"><span id="isiBar"></span></div>
+
+  <ul id="isiKeranjang"></ul>
+
+  <div class="drawer-foot">
+    <p>Subtotal <strong id="subtotal">Rp0</strong></p>
+    <a id="keForm" class="btn" href="#pesan">Lanjut isi data</a>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="alert"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
